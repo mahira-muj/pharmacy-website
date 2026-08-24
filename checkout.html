@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout | MediCare Plus</title>
+  <meta name="description" content="Complete your medical order with safe and encrypted checkout on MediCare Plus." />
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Minimal Header for Checkout -->
+  <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 1rem 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper" style="width: 36px; height: 36px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" style="font-size: 1.25rem;">MediCare<span>Plus</span></span>
+        </div>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #059669; font-weight: 700;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>256-bit Bank Grade SSL Encryption</span>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 2.5rem 0 4rem;">
+    <div class="container">
+      
+      <!-- Multi-step Indicator -->
+      <div class="checkout-steps-bar">
+        <div class="checkout-step-indicator active" id="step-ind-1">
+          <div class="step-num">1</div>
+          <span>Delivery Address</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="checkout-step-indicator" id="step-ind-2">
+          <div class="step-num">2</div>
+          <span>Delivery Speed</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="checkout-step-indicator" id="step-ind-3">
+          <div class="step-num">3</div>
+          <span>Payment Option</span>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        
+        <!-- Left Steps Column -->
+        <div class="cart-items-card">
+          
+          <!-- STEP 1: Address -->
+          <div id="checkout-step-1">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Step 1: Patient / Delivery Address</h3>
+            <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1.5rem;">Provide your accurate delivery address and contact number for delivery coordination.</p>
+
+            <form id="address-form" onsubmit="event.preventDefault(); goToStep(2);">
+              <div class="form-grid-2">
+                <div class="form-group" id="group-fullname">
+                  <label class="form-label">Full Name *</label>
+                  <input type="text" id="input-fullname" class="form-input" placeholder="e.g. Dr. Sarah Jenkins" required />
+                  <div class="form-error-msg">Please enter your full name.</div>
+                </div>
+
+                <div class="form-group" id="group-mobile">
+                  <label class="form-label">Mobile Number *</label>
+                  <input type="tel" id="input-mobile" class="form-input" placeholder="10-digit mobile (e.g. 9876543210)" maxlength="10" pattern="[0-9]{10}" required />
+                  <div class="form-error-msg">Please enter a valid 10-digit phone number.</div>
+                </div>
+              </div>
+
+              <div class="form-group" id="group-street">
+                <label class="form-label">House / Flat / Street Address *</label>
+                <input type="text" id="input-street" class="form-input" placeholder="e.g. 42 Health Park Avenue, Suite 4B" required />
+                <div class="form-error-msg">Address is required.</div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group" id="group-city">
+                  <label class="form-label">City *</label>
+                  <input type="text" id="input-city" class="form-input" placeholder="e.g. Bengaluru" required />
+                </div>
+
+                <div class="form-group" id="group-state">
+                  <label class="form-label">State *</label>
+                  <select id="input-state" class="form-select" required>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Delhi NCR">Delhi NCR</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="West Bengal">West Bengal</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" id="group-pincode">
+                <label class="form-label">PIN Code *</label>
+                <input type="text" id="input-pincode" class="form-input" placeholder="6-digit PIN code (e.g. 560001)" maxlength="6" pattern="[0-9]{6}" required />
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+                <button type="submit" class="btn btn-primary btn-lg">Continue to Delivery Speed →</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: Delivery Speed -->
+          <div id="checkout-step-2" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Step 2: Choose Delivery Speed</h3>
+            <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1.5rem;">All medicines are packed in sanitized tamper-evident boxes.</p>
+
+            <div class="payment-methods-list" style="margin-bottom: 2rem;">
+              <label class="payment-method-card selected" id="opt-standard" onclick="selectDeliverySpeed('standard')">
+                <input type="radio" name="delivery-speed" value="standard" checked style="margin-top: 3px; accent-color: var(--primary-500);" />
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; font-weight: 700; color: #0f172a;">
+                    <span>Standard Delivery (1-2 Working Days)</span>
+                    <span style="color: #059669;" id="speed-standard-fee">FREE</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">
+                    Delivered safely via our trusted logistics network with temperature control.
+                  </p>
+                </div>
+              </label>
+
+              <label class="payment-method-card" id="opt-express" onclick="selectDeliverySpeed('express')">
+                <input type="radio" name="delivery-speed" value="express" style="margin-top: 3px; accent-color: var(--primary-500);" />
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; font-weight: 700; color: #0f172a;">
+                    <span>⚡ Express Urgent Delivery (Within 4 Hours)</span>
+                    <span style="color: #0066cc;">₹99</span>
+                  </div>
+                  <p style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">
+                    Priority dispatch for acute prescriptions and urgent healthcare requirements.
+                  </p>
+                </div>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(1)">← Back to Address</button>
+              <button type="button" class="btn btn-primary btn-lg" onclick="goToStep(3)">Continue to Payment →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Payment Method -->
+          <div id="checkout-step-3" style="display: none;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Step 3: Select Payment Method</h3>
+            <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1.5rem;">Choose your preferred demo payment option below.</p>
+
+            <div class="payment-methods-list" style="margin-bottom: 2rem;">
+              
+              <!-- UPI -->
+              <label class="payment-method-card selected" id="pay-upi" onclick="selectPayment('UPI')">
+                <input type="radio" name="payment-method" value="UPI" checked style="margin-top: 3px; accent-color: var(--primary-500);" />
+                <div style="flex: 1;">
+                  <strong style="color: #0f172a;">Instant UPI (Google Pay, PhonePe, Paytm, BHIM)</strong>
+                  <p style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">Scan QR or enter UPI ID for instantaneous zero-fee settlement.</p>
+                  <div style="margin-top: 0.75rem; background: #ffffff; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; max-width: 320px;">
+                    <input type="text" class="form-input" placeholder="e.g. yourname@upi" style="font-size: 0.875rem; padding: 0.4rem 0.6rem;" />
+                  </div>
+                </div>
+              </label>
+
+              <!-- Card -->
+              <label class="payment-method-card" id="pay-card" onclick="selectPayment('Credit/Debit Card')">
+                <input type="radio" name="payment-method" value="Credit/Debit Card" style="margin-top: 3px; accent-color: var(--primary-500);" />
+                <div style="flex: 1;">
+                  <strong style="color: #0f172a;">Credit or Debit Card (Visa, Mastercard, RuPay)</strong>
+                  <p style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">Safe and encrypted card processing with OTP authorization.</p>
+                </div>
+              </label>
+
+              <!-- COD -->
+              <label class="payment-method-card" id="pay-cod" onclick="selectPayment('Cash on Delivery (COD)')">
+                <input type="radio" name="payment-method" value="Cash on Delivery (COD)" style="margin-top: 3px; accent-color: var(--primary-500);" />
+                <div style="flex: 1;">
+                  <strong style="color: #0f172a;">Cash on Delivery (COD) / Pay on Delivery</strong>
+                  <p style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">Pay safely at your doorstep in cash or UPI to the delivery rider.</p>
+                </div>
+              </label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <button type="button" class="btn btn-secondary" onclick="goToStep(2)">← Back to Delivery Speed</button>
+              <button type="button" class="btn btn-accent btn-lg" onclick="handlePlaceOrder()">Confirm & Place Order 🛡️</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Order Summary Column -->
+        <div>
+          <div class="summary-card">
+            <h3 class="summary-title">Order Items (<span id="checkout-item-count">0</span>)</h3>
+
+            <div id="checkout-items-preview" style="max-height: 220px; overflow-y: auto; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e2e8f0;">
+              <!-- Rendered items -->
+            </div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="co-subtotal">₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="co-delivery-fee" style="color: #059669; font-weight: 700;">FREE</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>Total Amount</span>
+              <span id="co-grand-total">₹0</span>
+            </div>
+
+            <div style="margin-top: 1.5rem; font-size: 0.75rem; color: #64748b; line-height: 1.5;">
+              By completing this order you agree to MediCare Plus's terms of service and verify that any required prescriptions will be provided.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Success Modal -->
+  <div id="order-success-modal" class="modal-backdrop">
+    <div class="modal-box" style="text-align: center; max-width: 480px;">
+      <div style="width: 64px; height: 64px; border-radius: 50%; background-color: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+
+      <h2 style="font-size: 1.5rem; color: #0f172a; margin-bottom: 0.5rem;">Order Placed Successfully!</h2>
+      <p style="font-size: 0.9375rem; color: #64748b; margin-bottom: 1.5rem;">
+        Thank you for ordering with MediCare Plus. Your order reference is:
+      </p>
+
+      <div style="background-color: #f1f5f9; padding: 0.75rem; border-radius: 8px; font-size: 1.25rem; font-weight: 800; color: #0066cc; margin-bottom: 1.5rem;" id="placed-order-id">
+        #MC10245
+      </div>
+
+      <p style="font-size: 0.8125rem; color: #475569; margin-bottom: 1.5rem;">
+        A confirmation SMS and email have been dispatched with live courier tracking details.
+      </p>
+
+      <div style="display: flex; gap: 0.75rem;">
+        <a href="orders.html" class="btn btn-primary btn-block">Track in My Orders</a>
+        <a href="shop.html" class="btn btn-secondary btn-block">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let selectedDeliveryMethod = 'standard';
+    let selectedPaymentMethod = 'UPI';
+
+    function initCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      // Prefill user data if logged in
+      const user = getCurrentUser();
+      if (user) {
+        document.getElementById('input-fullname').value = user.fullName || '';
+        document.getElementById('input-mobile').value = user.mobile || '';
+        if (user.address) {
+          document.getElementById('input-street').value = user.address.street || '';
+          document.getElementById('input-city').value = user.address.city || '';
+          document.getElementById('input-state').value = user.address.state || 'Karnataka';
+          document.getElementById('input-pincode').value = user.address.pincode || '';
+        }
+      }
+
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      const totals = getCartTotals();
+      
+      document.getElementById('checkout-item-count').textContent = totals.totalItems;
+
+      const preview = document.getElementById('checkout-items-preview');
+      preview.innerHTML = cart.map(item => `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.875rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <img src="${item.image}" alt="${item.name}" style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #e2e8f0;" />
+            <div>
+              <div style="font-weight: 600; color: #0f172a; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</div>
+              <div style="font-size: 0.75rem; color: #64748b;">Qty: ${item.quantity}</div>
+            </div>
+          </div>
+          <strong style="color: #0f172a;">₹${item.price * item.quantity}</strong>
+        </div>
+      `).join('');
+
+      const deliveryFee = selectedDeliveryMethod === 'express' ? 99 : totals.deliveryCharge;
+      const grandTotal = totals.subtotal + deliveryFee;
+
+      document.getElementById('co-subtotal').textContent = `₹${totals.subtotal}`;
+      document.getElementById('co-delivery-fee').textContent = deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`;
+      document.getElementById('co-grand-total').textContent = `₹${grandTotal}`;
+    }
+
+    function goToStep(step) {
+      document.getElementById('checkout-step-1').style.display = step === 1 ? 'block' : 'none';
+      document.getElementById('checkout-step-2').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('checkout-step-3').style.display = step === 3 ? 'block' : 'none';
+
+      // Update indicator
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById(`step-ind-${i}`);
+        if (i === step) {
+          ind.className = 'checkout-step-indicator active';
+        } else if (i < step) {
+          ind.className = 'checkout-step-indicator completed';
+        } else {
+          ind.className = 'checkout-step-indicator';
+        }
+      }
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function selectDeliverySpeed(method) {
+      selectedDeliveryMethod = method;
+      document.getElementById('opt-standard').classList.toggle('selected', method === 'standard');
+      document.getElementById('opt-express').classList.toggle('selected', method === 'express');
+      renderCheckoutSummary();
+    }
+
+    function selectPayment(method) {
+      selectedPaymentMethod = method;
+      document.getElementById('pay-upi').classList.toggle('selected', method === 'UPI');
+      document.getElementById('pay-card').classList.toggle('selected', method === 'Credit/Debit Card');
+      document.getElementById('pay-cod').classList.toggle('selected', method === 'Cash on Delivery (COD)');
+    }
+
+    function handlePlaceOrder() {
+      const addressData = {
+        fullName: document.getElementById('input-fullname').value.trim(),
+        mobile: document.getElementById('input-mobile').value.trim(),
+        street: document.getElementById('input-street').value.trim(),
+        city: document.getElementById('input-city').value.trim(),
+        state: document.getElementById('input-state').value,
+        pincode: document.getElementById('input-pincode').value.trim()
+      };
+
+      const result = placeOrder({
+        addressData,
+        deliveryMethod: selectedDeliveryMethod,
+        paymentMethod: selectedPaymentMethod
+      });
+
+      if (result.success) {
+        document.getElementById('placed-order-id').textContent = `#${result.order.orderId}`;
+        document.getElementById('order-success-modal').classList.add('active');
+      } else {
+        showToast(result.message || 'Error placing order.', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initCheckout);
+  </script>
+</body>
+</html>

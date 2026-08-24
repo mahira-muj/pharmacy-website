@@ -1,0 +1,6 @@
+{
+  "name": "MediCare Plus - Online Pharmacy",
+  "description": "A modern, professional online pharmacy e-commerce platform built with pure HTML5, CSS3, and vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

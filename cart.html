@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | MediCare Plus</title>
+  <meta name="description" content="Review your cart, apply promotional coupons, and proceed to secure checkout on MediCare Plus." />
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="top-bar-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Free delivery on orders above <strong>₹499</strong> | Genuine Medicines Guaranteed</span>
+        </div>
+        <div class="top-bar-links">
+          <a href="faq.html" class="top-bar-link">Need Help?</a>
+          <a href="orders.html" class="top-bar-link">Track Order</a>
+          <a href="contact.html" class="top-bar-link">24/7 Helpline: 1800-MEDICARE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="header-sticky-wrapper">
+    <header class="header-main">
+      <div class="container">
+        <div class="header-main-inner">
+          <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">MediCare<span>Plus</span></span>
+              <span class="brand-subtitle">Online Pharmacy</span>
+            </div>
+          </a>
+
+          <form class="header-search-form" action="shop.html" method="GET">
+            <div class="header-search-container">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" name="search" class="search-input-field" placeholder="Search medicines, vitamins..." autocomplete="off" />
+              <button type="submit" class="search-submit-btn" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="header-actions">
+            <a href="login.html" class="header-action-btn header-account-link" title="My Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Sign In</span>
+            </a>
+
+            <a href="wishlist.html" class="header-action-btn" title="Saved Wishlist">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span class="badge-count wishlist-badge">0</span>
+              </div>
+            </a>
+
+            <a href="cart.html" class="header-action-btn" title="Shopping Cart" style="color: var(--primary-600); background-color: var(--primary-50);">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span class="badge-count cart-badge">0</span>
+              </div>
+              <span>Cart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="header-nav">
+      <div class="container">
+        <div class="nav-inner">
+          <ul class="nav-links-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html?category=medicines" class="nav-link">Medicines</a></li>
+            <li><a href="shop.html?category=vitamins" class="nav-link">Vitamins & Supplements</a></li>
+            <li><a href="shop.html?category=personalcare" class="nav-link">Personal Care</a></li>
+            <li><a href="shop.html?category=babycare" class="nav-link">Baby Care</a></li>
+            <li><a href="categories.html" class="nav-link">All Categories</a></li>
+            <li><a href="shop.html?filter=offers" class="nav-link offer-link">Offers 🔥</a></li>
+          </ul>
+
+          <button class="nav-prescription-btn" onclick="openPrescriptionModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Prescription
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      <div style="padding: 1.5rem 0 0.5rem;">
+        <h1 style="font-size: 1.85rem; font-weight: 800;">My Shopping Cart</h1>
+        <p style="color: #64748b; font-size: 0.9375rem;">Review your selected pharmaceutical & healthcare items before placing order.</p>
+      </div>
+
+      <div class="cart-layout" id="cart-content-container">
+        
+        <!-- Cart Items List Column -->
+        <div>
+          <!-- Free Delivery Progress Bar -->
+          <div class="free-delivery-progress" id="free-delivery-banner">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;">
+              <strong id="free-delivery-text" style="color: #065f46;">Add ₹150 more for FREE Delivery!</strong>
+              <span id="free-delivery-percent" style="font-weight: 700; color: #0066cc;">70%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar-fill" id="free-delivery-fill" style="width: 70%;"></div>
+            </div>
+          </div>
+
+          <!-- Items Table Card -->
+          <div class="cart-items-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0;">
+              <span style="font-weight: 700; color: #0f172a;" id="cart-items-heading">Items in Cart (0)</span>
+              <button class="btn btn-sm btn-secondary" onclick="if(confirm('Are you sure you want to clear your cart?')) clearCart(); renderCartPage();">Clear Cart</button>
+            </div>
+
+            <div id="cart-items-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Rx Reminder Banner if cart contains prescription item -->
+          <div id="cart-rx-warning" style="display: none; background-color: #fff1f2; border: 1px solid #fecdd3; padding: 1.25rem; border-radius: 12px; margin-top: 1.5rem;">
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <span class="badge badge-rx">Rx Notice</span>
+              <div>
+                <strong style="color: #9f1239; font-size: 0.95rem;">Prescription Required Items in Your Cart</strong>
+                <p style="color: #881337; font-size: 0.875rem; margin-top: 0.25rem;">
+                  One or more items in your cart require a valid doctor's prescription. You can upload it during checkout or directly via our consultation team.
+                </p>
+                <button class="btn btn-sm btn-primary" style="margin-top: 0.5rem;" onclick="openPrescriptionModal()">Upload Prescription</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary Column -->
+        <div>
+          <div class="summary-card">
+            <h3 class="summary-title">Order Summary</h3>
+
+            <div class="summary-row">
+              <span>Items Total MRP</span>
+              <span id="summary-total-mrp">₹0</span>
+            </div>
+
+            <div class="summary-row" style="color: #059669;">
+              <span>Product Discount</span>
+              <span id="summary-discount">-₹0</span>
+            </div>
+
+            <div class="summary-row" id="coupon-discount-row" style="display: none; color: #059669;">
+              <span>Coupon Discount (<span id="applied-coupon-name"></span>)</span>
+              <span id="summary-coupon-discount">-₹0</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery Charges</span>
+              <span id="summary-delivery-charge" style="font-weight: 700; color: #059669;">FREE</span>
+            </div>
+
+            <div class="summary-row total-row">
+              <span>Total Payable</span>
+              <span id="summary-grand-total">₹0</span>
+            </div>
+
+            <div class="summary-savings-badge" id="summary-savings-text">
+              You will save ₹0 on this healthcare order
+            </div>
+
+            <!-- Coupon Box -->
+            <form class="coupon-form" onsubmit="event.preventDefault(); applyCoupon();">
+              <input type="text" id="coupon-code-input" class="coupon-input" placeholder="Coupon (e.g. IMMUNITY25)" />
+              <button type="submit" class="btn btn-sm btn-secondary">Apply</button>
+            </form>
+
+            <a href="checkout.html" class="btn btn-primary btn-block btn-lg" style="margin-top: 1rem;">
+              Proceed to Checkout →
+            </a>
+
+            <div style="text-align: center; margin-top: 1rem;">
+              <a href="shop.html" style="font-size: 0.8125rem; color: #0066cc; font-weight: 600;">+ Add more medicines</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty Cart State -->
+      <div class="empty-state" id="cart-empty-state" style="display: none; margin: 2rem 0 4rem;">
+        <div class="empty-state-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        </div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Your Shopping Cart is Empty</h2>
+        <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 1.5rem; max-width: 440px; margin-left: auto; margin-right: auto;">
+          Explore our pharmacy catalogue of genuine medicines, daily vitamins, baby essentials, and diagnostics.
+        </p>
+        <a href="shop.html" class="btn btn-primary btn-lg">Explore Pharmacy Products</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-main">
+    <div class="container">
+      <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+        <div>© 2026 MediCare Plus Online Pharmacy. All rights reserved.</div>
+        <div>
+          <a href="index.html" style="color: #94a3b8; margin-right: 1rem;">Home</a>
+          <a href="shop.html" style="color: #94a3b8; margin-right: 1rem;">Shop</a>
+          <a href="faq.html" style="color: #94a3b8;">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let appliedCoupon = null;
+
+    function renderCartPage() {
+      const cart = getCart();
+      const totals = getCartTotals();
+
+      const layout = document.getElementById('cart-content-container');
+      const emptyState = document.getElementById('cart-empty-state');
+
+      if (cart.length === 0) {
+        layout.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      layout.style.display = 'grid';
+      emptyState.style.display = 'none';
+
+      // Update Header count
+      document.getElementById('cart-items-heading').textContent = `Items in Cart (${totals.totalItems})`;
+
+      // Update Free delivery bar
+      const deliveryText = document.getElementById('free-delivery-text');
+      const deliveryPercent = document.getElementById('free-delivery-percent');
+      const deliveryFill = document.getElementById('free-delivery-fill');
+
+      if (totals.isFreeDelivery) {
+        deliveryText.innerHTML = `🎉 Congratulations! You have unlocked <strong>FREE Delivery</strong>`;
+        deliveryPercent.textContent = `100%`;
+        deliveryFill.style.width = `100%`;
+      } else {
+        deliveryText.innerHTML = `Add <strong>₹${totals.freeDeliveryRemaining}</strong> more for <strong>FREE Delivery</strong>`;
+        deliveryPercent.textContent = `${totals.freeDeliveryProgress}%`;
+        deliveryFill.style.width = `${totals.freeDeliveryProgress}%`;
+      }
+
+      // Render items
+      const itemsContainer = document.getElementById('cart-items-list');
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item-row" id="cart-row-${item.id}">
+          <img src="${item.image}" alt="${item.name}" class="cart-item-img" />
+          
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; color: #0066cc; text-transform: uppercase;">${item.brand}</div>
+            <h4 class="cart-item-title"><a href="product.html?id=${item.id}">${item.name}</a></h4>
+            <div class="cart-item-meta">
+              Unit Price: ₹${item.price} ${item.prescriptionRequired ? '• <span class="badge badge-rx">Rx</span>' : ''}
+            </div>
+          </div>
+
+          <div>
+            <div class="quantity-stepper" style="border-radius: 6px;">
+              <button class="qty-btn" style="width: 32px; height: 32px;" onclick="updateItemQuantity('${item.id}', ${item.quantity - 1})">−</button>
+              <input type="text" class="qty-input" style="width: 38px; font-size: 0.875rem;" value="${item.quantity}" readonly />
+              <button class="qty-btn" style="width: 32px; height: 32px;" onclick="updateItemQuantity('${item.id}', ${item.quantity + 1})">+</button>
+            </div>
+          </div>
+
+          <div class="cart-item-price">
+            ₹${item.price * item.quantity}
+          </div>
+
+          <div class="cart-item-actions">
+            <button class="cart-item-remove-btn" onclick="moveToWishlistFromCart('${item.id}')" title="Move to Wishlist">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+            <button class="cart-item-remove-btn" onclick="removeItem('${item.id}')" title="Remove from Cart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Rx Warning banner
+      const rxBanner = document.getElementById('cart-rx-warning');
+      rxBanner.style.display = totals.hasRxItem ? 'block' : 'none';
+
+      // Summary Card
+      let couponDiscountAmount = 0;
+      if (appliedCoupon) {
+        couponDiscountAmount = Math.round(totals.subtotal * appliedCoupon.discountRate);
+        document.getElementById('coupon-discount-row').style.display = 'flex';
+        document.getElementById('applied-coupon-name').textContent = appliedCoupon.code;
+        document.getElementById('summary-coupon-discount').textContent = `-₹${couponDiscountAmount}`;
+      } else {
+        document.getElementById('coupon-discount-row').style.display = 'none';
+      }
+
+      const finalGrandTotal = Math.max(0, totals.grandTotal - couponDiscountAmount);
+      const totalSavings = totals.totalDiscount + couponDiscountAmount;
+
+      document.getElementById('summary-total-mrp').textContent = `₹${totals.totalMrp}`;
+      document.getElementById('summary-discount').textContent = `-₹${totals.totalDiscount}`;
+      document.getElementById('summary-delivery-charge').textContent = totals.deliveryCharge === 0 ? 'FREE' : `₹${totals.deliveryCharge}`;
+      document.getElementById('summary-grand-total').textContent = `₹${finalGrandTotal}`;
+      document.getElementById('summary-savings-text').textContent = `You are saving ₹${totalSavings} on this order!`;
+    }
+
+    function updateItemQuantity(id, qty) {
+      updateQuantity(id, qty);
+      renderCartPage();
+    }
+
+    function removeItem(id) {
+      removeFromCart(id);
+      renderCartPage();
+    }
+
+    function moveToWishlistFromCart(id) {
+      toggleWishlist(id);
+      removeFromCart(id, false);
+      showToast('Moved to Wishlist!', 'success');
+      renderCartPage();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-code-input').value.trim().toUpperCase();
+      if (!code) return;
+
+      if (code === 'IMMUNITY25') {
+        appliedCoupon = { code: 'IMMUNITY25', discountRate: 0.25 };
+        showToast('Coupon IMMUNITY25 applied! 25% extra discount.', 'success');
+      } else if (code === 'CARE30') {
+        appliedCoupon = { code: 'CARE30', discountRate: 0.30 };
+        showToast('Coupon CARE30 applied! 30% extra discount.', 'success');
+      } else if (code === 'MED10') {
+        appliedCoupon = { code: 'MED10', discountRate: 0.10 };
+        showToast('Coupon MED10 applied! 10% extra discount.', 'success');
+      } else {
+        showToast('Invalid coupon code. Try IMMUNITY25 or MED10', 'error');
+        appliedCoupon = null;
+      }
+      renderCartPage();
+    }
+
+    window.addEventListener('cartUpdated', renderCartPage);
+    document.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>

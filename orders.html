@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders & Account | MediCare Plus</title>
+  <meta name="description" content="Track your pharmacy deliveries, view order history, and manage medical prescriptions on MediCare Plus." />
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="top-bar-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Free delivery on orders above <strong>₹499</strong> | Genuine Medicines Guaranteed</span>
+        </div>
+        <div class="top-bar-links">
+          <a href="faq.html" class="top-bar-link">Need Help?</a>
+          <a href="contact.html" class="top-bar-link">24/7 Helpline: 1800-MEDICARE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header-sticky-wrapper">
+    <header class="header-main">
+      <div class="container">
+        <div class="header-main-inner">
+          <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">MediCare<span>Plus</span></span>
+              <span class="brand-subtitle">Online Pharmacy</span>
+            </div>
+          </a>
+
+          <form class="header-search-form" action="shop.html" method="GET">
+            <div class="header-search-container">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" name="search" class="search-input-field" placeholder="Search medicines, vitamins..." autocomplete="off" />
+              <button type="submit" class="search-submit-btn" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="header-actions">
+            <a href="orders.html" class="header-action-btn header-account-link active" title="My Account" style="color: var(--primary-600); background-color: var(--primary-50);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span id="header-user-display-name">My Account</span>
+            </a>
+
+            <a href="wishlist.html" class="header-action-btn" title="Saved Wishlist">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span class="badge-count wishlist-badge">0</span>
+              </div>
+            </a>
+
+            <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span class="badge-count cart-badge">0</span>
+              </div>
+              <span>Cart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="header-nav">
+      <div class="container">
+        <div class="nav-inner">
+          <ul class="nav-links-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html?category=medicines" class="nav-link">Medicines</a></li>
+            <li><a href="shop.html?category=vitamins" class="nav-link">Vitamins & Supplements</a></li>
+            <li><a href="shop.html?category=personalcare" class="nav-link">Personal Care</a></li>
+            <li><a href="shop.html?category=babycare" class="nav-link">Baby Care</a></li>
+            <li><a href="categories.html" class="nav-link">All Categories</a></li>
+            <li><a href="shop.html?filter=offers" class="nav-link offer-link">Offers 🔥</a></li>
+          </ul>
+
+          <button class="nav-prescription-btn" onclick="openPrescriptionModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Prescription
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main style="padding: 2.5rem 0 4rem; background-color: #f8fafc; min-height: 80vh;">
+    <div class="container">
+      
+      <!-- Account Dashboard Layout -->
+      <div style="display: grid; grid-template-columns: 260px 1fr; gap: 2rem;" class="account-dashboard-grid">
+        
+        <!-- Sidebar Navigation -->
+        <aside style="background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; padding: 1.5rem; height: fit-content;">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e2e8f0;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background-color: #eff6ff; color: #0066cc; font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; justify-content: center;" id="user-avatar-initials">
+              SJ
+            </div>
+            <div>
+              <div style="font-weight: 700; color: #0f172a;" id="dash-user-name">Dr. Sarah Jenkins</div>
+              <div style="font-size: 0.75rem; color: #64748b;" id="dash-user-email">patient@example.com</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <button class="btn btn-block btn-secondary active-dash-tab" id="tab-btn-orders" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('orders')">
+              📦 My Orders & Tracking
+            </button>
+            <button class="btn btn-block btn-secondary" id="tab-btn-addresses" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('addresses')">
+              📍 Saved Addresses
+            </button>
+            <button class="btn btn-block btn-secondary" id="tab-btn-profile" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('profile')">
+              ⚙️ Account Settings
+            </button>
+            <button class="btn btn-block btn-outline" style="justify-content: flex-start; color: #ef4444; border-color: #fecdd3; margin-top: 1rem;" onclick="handleSignOut()">
+              🚪 Sign Out
+            </button>
+          </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div>
+          
+          <!-- TAB 1: Orders -->
+          <div id="dash-pane-orders">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0;">Order History & Tracking</h2>
+              <a href="shop.html" class="btn btn-sm btn-primary">+ New Medicine Order</a>
+            </div>
+
+            <div id="orders-list-container" style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- TAB 2: Addresses -->
+          <div id="dash-pane-addresses" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0;">Saved Delivery Addresses</h2>
+              <button class="btn btn-sm btn-primary" onclick="showToast('Add address form opened', 'info')">+ Add Address</button>
+            </div>
+
+            <div class="cart-items-card">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <strong style="color: #0f172a;">Home (Primary Delivery Address)</strong>
+                    <span class="badge badge-success" style="font-size: 0.6875rem;">Default</span>
+                  </div>
+                  <p style="font-size: 0.875rem; color: #475569; margin: 0.25rem 0;">
+                    42 Health Park Avenue, Suite 4B, Indiranagar, Bengaluru, Karnataka - 560001
+                  </p>
+                  <div style="font-size: 0.8125rem; color: #64748b;">Phone: +91 98765 43210</div>
+                </div>
+                <button class="btn btn-sm btn-outline" onclick="showToast('Address editor ready', 'info')">Edit</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Profile Settings -->
+          <div id="dash-pane-profile" style="display: none;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem;">Account Information</h2>
+            
+            <div class="cart-items-card" style="max-width: 600px;">
+              <form onsubmit="event.preventDefault(); showToast('Profile updated successfully!', 'success');">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="prof-name" class="form-input" value="Dr. Sarah Jenkins" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="prof-email" class="form-input" value="sarah.jenkins@example.com" disabled style="background: #f1f5f9;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Mobile</label>
+                  <input type="tel" id="prof-phone" class="form-input" value="9876543210" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-main">
+    <div class="container">
+      <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+        <div>© 2026 MediCare Plus Online Pharmacy. All rights reserved.</div>
+        <div>
+          <a href="index.html" style="color: #94a3b8; margin-right: 1rem;">Home</a>
+          <a href="shop.html" style="color: #94a3b8; margin-right: 1rem;">Shop</a>
+          <a href="faq.html" style="color: #94a3b8;">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    function initOrdersPage() {
+      const user = getCurrentUser() || { fullName: 'Guest Patient', email: 'guest@medicareplus.com' };
+      
+      document.getElementById('dash-user-name').textContent = user.fullName;
+      document.getElementById('dash-user-email').textContent = user.email;
+      document.getElementById('user-avatar-initials').textContent = user.fullName.split(' ').map(n => n[0]).join('').substring(0, 2);
+
+      renderOrdersList();
+    }
+
+    function renderOrdersList() {
+      const orders = getOrders();
+      const container = document.getElementById('orders-list-container');
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📦</div>
+            <h3>No past orders found</h3>
+            <p style="color: #64748b; margin-bottom: 1.5rem;">You haven't placed any medicine orders yet.</p>
+            <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => {
+        const isDelivered = order.status === 'Delivered';
+        const isShipped = order.status === 'Shipped';
+        const isConfirmed = order.status === 'Confirmed';
+        
+        return `
+          <div class="cart-items-card" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1rem;" class="order-card-header">
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <h4 style="font-size: 1.125rem; font-weight: 800; color: #0066cc; margin: 0;">Order #${order.orderId}</h4>
+                  <span class="badge ${isDelivered ? 'badge-success' : 'badge-primary'}">${order.status}</span>
+                </div>
+                <div style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">
+                  Placed on: ${new Date(order.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • Payment: ${order.paymentMethod || 'UPI'}
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 1.125rem; font-weight: 800; color: #0f172a;">₹${order.grandTotal}</div>
+                <div style="font-size: 0.75rem; color: #059669; font-weight: 600;">Delivery: ${order.deliveryMethod === 'express' ? 'Express' : 'Standard'}</div>
+              </div>
+            </div>
+
+            <!-- Tracking Timeline -->
+            <div style="margin: 1.25rem 0 1.5rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 0.75rem;">Delivery Progress Tracker</div>
+              <div class="order-timeline-steps">
+                <div class="timeline-step completed">
+                  <div class="timeline-circle">✓</div>
+                  <span>Order Placed</span>
+                </div>
+                <div class="timeline-step ${isConfirmed || isShipped || isDelivered ? 'completed' : 'active'}">
+                  <div class="timeline-circle">✓</div>
+                  <span>Pharmacist Verified</span>
+                </div>
+                <div class="timeline-step ${isShipped || isDelivered ? 'completed' : isConfirmed ? 'active' : ''}">
+                  <div class="timeline-circle">✓</div>
+                  <span>Packed & Dispatched</span>
+                </div>
+                <div class="timeline-step ${isDelivered ? 'completed' : isShipped ? 'active' : ''}">
+                  <div class="timeline-circle">✓</div>
+                  <span>Out for Delivery</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Items summary -->
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+              ${order.items.map(it => `
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem;">
+                  <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <img src="${it.image}" alt="${it.name}" style="width: 38px; height: 38px; object-fit: contain; border-radius: 6px; border: 1px solid #e2e8f0;" />
+                    <div>
+                      <div style="font-weight: 600; color: #0f172a;">${it.name}</div>
+                      <div style="font-size: 0.75rem; color: #64748b;">Qty: ${it.quantity} × ₹${it.price}</div>
+                    </div>
+                  </div>
+                  <strong>₹${it.price * it.quantity}</strong>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;">
+              <button class="btn btn-sm btn-secondary" onclick="showToast('Invoice downloaded for Order #${order.orderId}', 'success')">📄 Download Invoice</button>
+              <button class="btn btn-sm btn-primary" onclick="reorderItems('${order.orderId}')">🔁 Reorder Medicines</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reorderItems(orderId) {
+      const orders = getOrders();
+      const order = orders.find(o => o.orderId === orderId);
+      if (order) {
+        order.items.forEach(item => {
+          addToCart(item.id, item.quantity, false);
+        });
+        showToast('Items added to cart! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = 'cart.html';
+        }, 800);
+      }
+    }
+
+    function switchDashTab(tabName) {
+      document.getElementById('dash-pane-orders').style.display = tabName === 'orders' ? 'block' : 'none';
+      document.getElementById('dash-pane-addresses').style.display = tabName === 'addresses' ? 'block' : 'none';
+      document.getElementById('dash-pane-profile').style.display = tabName === 'profile' ? 'block' : 'none';
+
+      document.querySelectorAll('.active-dash-tab').forEach(b => b.classList.remove('active-dash-tab'));
+      document.getElementById(`tab-btn-${tabName}`).classList.add('active-dash-tab');
+    }
+
+    function handleSignOut() {
+      if (confirm('Are you sure you want to sign out?')) {
+        logoutUser();
+        window.location.href = 'index.html';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initOrdersPage);
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | MediCare Plus Online Pharmacy</title>
+  <meta name="description" content="Sign in to MediCare Plus to manage prescriptions, track deliveries, and reorder medicines." />
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body style="background-color: #f8fafc;">
+
+  <!-- Header Minimal -->
+  <header style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 1rem 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MediCare<span>Plus</span></span>
+        </div>
+      </a>
+      <a href="index.html" class="btn btn-sm btn-secondary">← Back to Store</a>
+    </div>
+  </header>
+
+  <main style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 160px); padding: 2.5rem 1rem;">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-icon-wrapper" style="margin: 0 auto 1rem; width: 50px; height: 50px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+        </div>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to your verified patient account to access past orders & prescriptions.</p>
+      </div>
+
+      <!-- Quick Demo Login Helper Box -->
+      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+          <strong style="font-size: 0.8125rem; color: #1e40af;">🔑 Quick Demo Credentials:</strong>
+          <button type="button" class="btn btn-sm btn-outline" style="padding: 2px 8px; font-size: 0.75rem; background: #ffffff;" onclick="fillDemoCredentials()">Autofill</button>
+        </div>
+        <div style="font-size: 0.75rem; color: #3b82f6;">
+          Email: <code>sarah.jenkins@example.com</code> | Pass: <code>DemoPass123!</code>
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)">
+        <div class="form-group" id="login-email-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" id="login-email" class="form-input" placeholder="name@example.com" required />
+          <div class="form-error-msg">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group" id="login-pass-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+            <label class="form-label" style="margin-bottom: 0;">Password *</label>
+            <a href="#" onclick="showToast('Password reset link sent to demo email!', 'info'); return false;" style="font-size: 0.75rem; color: #0066cc; font-weight: 600;">Forgot Password?</a>
+          </div>
+          <div style="position: relative;">
+            <input type="password" id="login-password" class="form-input" placeholder="••••••••" required />
+            <button type="button" onclick="togglePasswordVisibility('login-password')" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b;" aria-label="Toggle password view">
+              👁️
+            </button>
+          </div>
+          <div class="form-error-msg">Password is required.</div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+          <input type="checkbox" id="remember-me" checked style="accent-color: var(--primary-500); width: 16px; height: 16px;" />
+          <label for="remember-me" style="font-size: 0.8125rem; color: #475569; cursor: pointer;">Remember me on this device</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          Sign In to MediCare Plus
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account yet? <a href="register.html">Create New Account</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    function fillDemoCredentials() {
+      document.getElementById('login-email').value = 'sarah.jenkins@example.com';
+      document.getElementById('login-password').value = 'DemoPass123!';
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const result = loginUser(email, password);
+      if (result.success) {
+        showToast('Signed in successfully! Redirecting...', 'success');
+        setTimeout(() => {
+          window.location.href = 'orders.html';
+        }, 800);
+      } else {
+        showToast(result.message || 'Invalid credentials.', 'error');
+      }
+    }
+  </script>
+</body>
+</html>

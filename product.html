@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | MediCare Plus</title>
+  <meta name="description" content="View product details, dosage, active ingredients, and pricing on MediCare Plus Online Pharmacy." />
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="top-bar-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Free delivery on orders above <strong>₹499</strong> | Genuine Medicines Guaranteed</span>
+        </div>
+        <div class="top-bar-links">
+          <a href="faq.html" class="top-bar-link">Need Help?</a>
+          <a href="orders.html" class="top-bar-link">Track Order</a>
+          <a href="contact.html" class="top-bar-link">24/7 Helpline: 1800-MEDICARE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <div class="header-sticky-wrapper">
+    <header class="header-main">
+      <div class="container">
+        <div class="header-main-inner">
+          <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon-wrapper">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m-8-8h16"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">MediCare<span>Plus</span></span>
+              <span class="brand-subtitle">Online Pharmacy</span>
+            </div>
+          </a>
+
+          <button class="location-selector-btn" onclick="openLocationModal()" title="Change Location">
+            <svg class="location-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="location-info">
+              <span class="location-label">Deliver to</span>
+              <span class="location-value"><span class="user-location-text">Bengaluru 560001</span> ▾</span>
+            </div>
+          </button>
+
+          <form class="header-search-form" action="shop.html" method="GET">
+            <div class="header-search-container">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" name="search" class="search-input-field" placeholder="Search medicines, vitamins, products..." autocomplete="off" />
+              <button type="submit" class="search-submit-btn" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="header-actions">
+            <a href="login.html" class="header-action-btn header-account-link" title="My Account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Sign In</span>
+            </a>
+
+            <a href="wishlist.html" class="header-action-btn" title="Saved Wishlist">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span class="badge-count wishlist-badge">0</span>
+              </div>
+            </a>
+
+            <a href="cart.html" class="header-action-btn" title="Shopping Cart">
+              <div class="header-icon-badge-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                <span class="badge-count cart-badge">0</span>
+              </div>
+              <span>Cart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="header-nav">
+      <div class="container">
+        <div class="nav-inner">
+          <ul class="nav-links-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="shop.html?category=medicines" class="nav-link">Medicines</a></li>
+            <li><a href="shop.html?category=vitamins" class="nav-link">Vitamins & Supplements</a></li>
+            <li><a href="shop.html?category=personalcare" class="nav-link">Personal Care</a></li>
+            <li><a href="shop.html?category=babycare" class="nav-link">Baby Care</a></li>
+            <li><a href="shop.html?category=diabetes" class="nav-link">Diabetes Care</a></li>
+            <li><a href="categories.html" class="nav-link">All Categories</a></li>
+            <li><a href="shop.html?filter=offers" class="nav-link offer-link">Offers 🔥</a></li>
+          </ul>
+
+          <button class="nav-prescription-btn" onclick="openPrescriptionModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Prescription
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <div class="container">
+      
+      <!-- Breadcrumb -->
+      <div style="padding: 1.25rem 0 0.5rem; font-size: 0.8125rem; color: #64748b;">
+        <a href="index.html" style="color: #0066cc;">Home</a> / 
+        <a href="shop.html" style="color: #0066cc;">Shop</a> / 
+        <span id="breadcrumb-category">Medicines</span> / 
+        <span id="breadcrumb-product-name" style="color: #0f172a; font-weight: 600;">Product Details</span>
+      </div>
+
+      <!-- Product Details Container -->
+      <div class="product-details-grid" id="product-details-container">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Tabs Section -->
+      <div class="product-tabs-section">
+        <div class="tabs-nav">
+          <button class="tab-btn active" onclick="switchTab('tab-desc', this)">Product Description</button>
+          <button class="tab-btn" onclick="switchTab('tab-ingredients', this)">Active Ingredients & Salt</button>
+          <button class="tab-btn" onclick="switchTab('tab-usage', this)">Usage & Dosage</button>
+          <button class="tab-btn" onclick="switchTab('tab-safety', this)">Safety Information</button>
+          <button class="tab-btn" onclick="switchTab('tab-reviews', this)">Customer Reviews (<span id="tab-reviews-count">0</span>)</button>
+        </div>
+
+        <div id="tab-desc" class="tab-content-pane active">
+          <p id="tab-desc-content"></p>
+        </div>
+
+        <div id="tab-ingredients" class="tab-content-pane">
+          <p id="tab-ingredients-content"></p>
+        </div>
+
+        <div id="tab-usage" class="tab-content-pane">
+          <p id="tab-usage-content"></p>
+        </div>
+
+        <div id="tab-safety" class="tab-content-pane">
+          <div style="background-color: #fffbeb; border: 1px solid #fde68a; padding: 1.25rem; border-radius: 8px; margin-bottom: 1rem;">
+            <h5 style="color: #92400e; font-size: 0.95rem; margin-bottom: 0.25rem;">Medical Precautions & Storage</h5>
+            <p id="tab-safety-content" style="color: #78350f; font-size: 0.875rem;"></p>
+          </div>
+          <p style="font-size: 0.8125rem; color: #64748b;">
+            * Disclaimer: Always read the manufacturer packaging and patient information leaflet carefully before administering medications. Keep out of reach of infants and pets.
+          </p>
+        </div>
+
+        <div id="tab-reviews" class="tab-content-pane">
+          <div style="display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 2rem;" class="reviews-summary-row">
+            <div style="text-align: center; background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; min-width: 160px;">
+              <div style="font-size: 2.5rem; font-weight: 800; color: #0f172a; line-height: 1;" id="reviews-avg-rating">4.8</div>
+              <div style="color: #f59e0b; font-size: 1.25rem; margin: 0.25rem 0;">★★★★★</div>
+              <div style="font-size: 0.75rem; color: #64748b;">Based on verified buyers</div>
+            </div>
+            <div>
+              <h4 style="margin-bottom: 0.5rem;">Verified Customer Ratings</h4>
+              <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1rem;">100% genuine feedback from authenticated pharmacy customers who purchased this item.</p>
+              <button class="btn btn-sm btn-outline" onclick="showToast('Review submitted for moderation! Thank you.', 'success')">Write a Review</button>
+            </div>
+          </div>
+
+          <div id="reviews-list" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong style="font-size: 0.875rem;">Rajesh M. • <span class="badge badge-success" style="font-size: 0.6875rem;">Verified Buyer</span></strong>
+                <span style="color: #f59e0b; font-size: 0.8125rem;">★★★★★</span>
+              </div>
+              <p style="font-size: 0.875rem; color: #475569;">Fast delivery and genuine product with valid long expiry date. Very well packed with cooling pack.</p>
+            </div>
+
+            <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong style="font-size: 0.875rem;">Dr. Ananya P. • <span class="badge badge-success" style="font-size: 0.6875rem;">Verified Doctor</span></strong>
+                <span style="color: #f59e0b; font-size: 0.8125rem;">★★★★★</span>
+              </div>
+              <p style="font-size: 0.875rem; color: #475569;">Standard medical grade formulation. Prescribe frequently for daily immune maintenance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products Section -->
+      <section class="section" style="padding-top: 1rem;">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Customers Also Bought</h2>
+            <p class="section-desc">Frequently combined medications and complementary healthcare items.</p>
+          </div>
+        </div>
+
+        <div class="products-grid" id="related-products-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer-main">
+    <div class="container">
+      <div class="footer-bottom-bar" style="border-top: none; padding-top: 0;">
+        <div>© 2026 MediCare Plus Online Pharmacy. All rights reserved.</div>
+        <div>
+          <a href="index.html" style="color: #94a3b8; margin-right: 1rem;">Home</a>
+          <a href="shop.html" style="color: #94a3b8; margin-right: 1rem;">Shop</a>
+          <a href="contact.html" style="color: #94a3b8;">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top-btn" aria-label="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let currentProduct = null;
+    let selectedQuantity = 1;
+
+    function initProductPage() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'med-001';
+      currentProduct = getProductById(id) || getAllProducts()[0];
+
+      if (!currentProduct) return;
+
+      document.title = `${currentProduct.name} | MediCare Plus`;
+      document.getElementById('breadcrumb-category').textContent = currentProduct.category;
+      document.getElementById('breadcrumb-product-name').textContent = currentProduct.name;
+
+      const isWishlisted = isInWishlist(currentProduct.id);
+
+      const container = document.getElementById('product-details-container');
+      container.innerHTML = `
+        <div class="product-gallery-wrap">
+          <div class="product-main-view">
+            <img id="main-product-image" src="${currentProduct.image}" alt="${currentProduct.name}" />
+          </div>
+          <div class="gallery-thumbs-row">
+            ${(currentProduct.thumbnails || [currentProduct.image]).map((thumb, idx) => `
+              <div class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="changeMainImage('${thumb}', this)">
+                <img src="${thumb}" alt="thumbnail" style="max-height: 55px; object-fit: contain;" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="product-info-column">
+          <div class="product-info-brand">${currentProduct.brand}</div>
+          <h1 class="product-info-title">${currentProduct.name}</h1>
+
+          <div class="product-info-ratings">
+            <div class="rating-badge" style="font-size: 0.875rem; padding: 4px 8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#065f46" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ${currentProduct.rating} / 5.0
+            </div>
+            <span style="font-size: 0.875rem; color: #64748b;">${currentProduct.reviewsCount} Verified Customer Ratings</span>
+          </div>
+
+          <div class="product-info-price-card">
+            <div class="product-detail-price">
+              <span class="detail-current-price">₹${currentProduct.price}</span>
+              <span class="detail-mrp">MRP ₹${currentProduct.mrp}</span>
+              <span class="detail-discount">${currentProduct.discountPercent}% OFF</span>
+            </div>
+            <div style="font-size: 0.8125rem; color: #059669; font-weight: 600; margin-top: 0.35rem;">
+              You Save: ₹${currentProduct.mrp - currentProduct.price} (Inclusive of all taxes)
+            </div>
+          </div>
+
+          ${currentProduct.prescriptionRequired ? `
+            <div class="product-rx-alert">
+              <svg class="product-rx-alert-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div>
+                <h5>Prescription Required (Schedule H / Regulated)</h5>
+                <p>A valid doctor's prescription is required to dispense this medication. You can upload it during checkout or directly through our portal.</p>
+                <button class="btn btn-sm btn-outline" style="margin-top: 0.5rem; background: #ffffff;" onclick="openPrescriptionModal()">Upload Prescription Now</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="margin-bottom: 1.5rem;">
+            <div style="font-size: 0.875rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">Select Quantity:</div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="quantity-stepper">
+                <button class="qty-btn" onclick="adjustQty(-1)">−</button>
+                <input type="text" id="qty-input-box" class="qty-input" value="1" readonly />
+                <button class="qty-btn" onclick="adjustQty(1)">+</button>
+              </div>
+              <span style="font-size: 0.8125rem; color: #10b981; font-weight: 600;">✓ In Stock (Ready to dispatch)</span>
+            </div>
+          </div>
+
+          <div class="product-action-buttons">
+            <button class="btn btn-primary btn-lg" style="flex: 1;" onclick="handleAddToCart('${currentProduct.id}', selectedQuantity)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Add to Cart
+            </button>
+            <button class="btn btn-accent btn-lg" style="flex: 1;" onclick="buyNow()">
+              Buy Now
+            </button>
+            <button class="btn btn-secondary btn-lg" style="padding: 0.85rem 1rem;" onclick="toggleWishlist('${currentProduct.id}')" title="Save to Wishlist">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="${isWishlisted ? '#ef4444' : 'none'}" stroke="${isWishlisted ? '#ef4444' : 'currentColor'}" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </button>
+          </div>
+
+          <div style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem; display: flex; gap: 1.5rem; font-size: 0.8125rem; color: #64748b;">
+            <div>🚚 <strong>Free delivery</strong> above ₹499</div>
+            <div>🛡️ <strong>100% Genuine</strong> from licensed labs</div>
+            <div>🔄 <strong>7 Days</strong> Return policy</div>
+          </div>
+        </div>
+      `;
+
+      // Fill Tabs Content
+      document.getElementById('tab-desc-content').textContent = currentProduct.fullDescription || currentProduct.description;
+      document.getElementById('tab-ingredients-content').textContent = currentProduct.ingredients || "Contains standard verified pharmaceutical grade components.";
+      document.getElementById('tab-usage-content').textContent = currentProduct.usage || "Take as directed by your physician or according to the packaging directions.";
+      document.getElementById('tab-safety-content').textContent = currentProduct.safetyWarning || "Consult a healthcare professional before use if pregnant or nursing.";
+      document.getElementById('tab-reviews-count').textContent = currentProduct.reviewsCount;
+      document.getElementById('reviews-avg-rating').textContent = currentProduct.rating;
+
+      // Populate Related Products
+      const relatedGrid = document.getElementById('related-products-grid');
+      const related = getAllProducts().filter(p => p.id !== currentProduct.id).slice(0, 4);
+      relatedGrid.innerHTML = related.map(p => renderProductCard(p)).join('');
+    }
+
+    function changeMainImage(src, thumbElement) {
+      document.getElementById('main-product-image').src = src;
+      document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+      thumbElement.classList.add('active');
+    }
+
+    function adjustQty(delta) {
+      selectedQuantity = Math.max(1, Math.min(20, selectedQuantity + delta));
+      document.getElementById('qty-input-box').value = selectedQuantity;
+    }
+
+    function buyNow() {
+      addToCart(currentProduct.id, selectedQuantity, false);
+      window.location.href = 'checkout.html';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', initProductPage);
+  </script>
+</body>
+</html>
