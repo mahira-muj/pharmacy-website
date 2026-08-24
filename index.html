@@ -576,7 +576,7 @@
       if (catContainer) {
         const categories = getCategories();
         catContainer.innerHTML = categories.map(c => `
-          <a href="shop.html?category=${c.slug}" class="category-card">
+          <a href="shop.html?category=${c.slug}" class="category-card ${c.bgClass || ''}">
             <div class="category-icon-box" style="background-color: ${c.color}; color: ${c.iconColor};">
               ${c.icon}
             </div>

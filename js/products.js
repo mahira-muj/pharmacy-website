@@ -362,72 +362,80 @@ const CATEGORIES_DATA = [
     name: "Medicines",
     slug: "medicines",
     count: "4,500+ items",
+    bgClass: "cat-bg-blue",
     color: "#eff6ff",
-    iconColor: "#0066cc",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>`
+    iconColor: "#0284c7",
+    icon: `<span style="font-size: 1.85rem;">💊</span>`
   },
   {
     id: "vitamins",
     name: "Vitamins & Supplements",
     slug: "vitamins",
     count: "1,200+ items",
+    bgClass: "cat-bg-amber",
     color: "#fef3c7",
     iconColor: "#d97706",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">✨</span>`
   },
   {
     id: "personalcare",
     name: "Personal Care",
     slug: "personalcare",
     count: "2,100+ items",
+    bgClass: "cat-bg-green",
     color: "#ecfdf5",
     iconColor: "#059669",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0 1 13 0"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">🌸</span>`
   },
   {
     id: "babycare",
     name: "Baby Care",
     slug: "babycare",
     count: "850+ items",
+    bgClass: "cat-bg-pink",
     color: "#fce7f3",
     iconColor: "#db2777",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.5 1.5 1 2 1s1.5-.5 2-1"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">🍼</span>`
   },
   {
     id: "diabetes",
     name: "Diabetes Care",
     slug: "diabetes",
     count: "640+ items",
+    bgClass: "cat-bg-indigo",
     color: "#e0e7ff",
     iconColor: "#4f46e5",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">🩺</span>`
   },
   {
     id: "skincare",
     name: "Skin Care",
     slug: "skincare",
     count: "1,500+ items",
+    bgClass: "cat-bg-rose",
     color: "#fff1f2",
     iconColor: "#e11d48",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">✨</span>`
   },
   {
     id: "haircare",
     name: "Hair Care",
     slug: "haircare",
     count: "780+ items",
+    bgClass: "cat-bg-purple",
     color: "#f5f3ff",
     iconColor: "#7c3aed",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">💆‍♀️</span>`
   },
   {
     id: "firstaid",
     name: "First Aid & Devices",
     slug: "firstaid",
     count: "920+ items",
+    bgClass: "cat-bg-blue",
     color: "#e0f2fe",
     iconColor: "#0284c7",
-    icon: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-8-8h16"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>`
+    icon: `<span style="font-size: 1.85rem;">🩹</span>`
   }
 ];
 
@@ -466,26 +474,45 @@ function searchProducts(query) {
 
 function renderProductCard(p) {
   const isWishlisted = typeof isInWishlist === 'function' ? isInWishlist(p.id) : false;
+  
+  // Cute Tag Formatting
+  let cuteBadgeHtml = '';
+  if (p.badge) {
+    let badgeClass = 'badge-primary';
+    let badgeIcon = '✨';
+    if (p.badge.includes('Best') || p.badge.includes('Seller')) {
+      badgeClass = 'badge-cute-pill';
+      badgeIcon = '💖';
+    } else if (p.badge.includes('Deal') || p.badge.includes('Value') || p.badge.includes('Gym') || p.badge.includes('Choice')) {
+      badgeClass = 'badge-cute-deal';
+      badgeIcon = '🔥';
+    } else if (p.badge.includes('Safe') || p.badge.includes('Natural') || p.badge.includes('Must')) {
+      badgeClass = 'badge-cute-mint';
+      badgeIcon = '🌱';
+    }
+    cuteBadgeHtml = `<span class="badge ${badgeClass}">${badgeIcon} ${p.badge}</span>`;
+  }
+
   return `
     <div class="product-card" id="product-${p.id}">
       <div class="product-badge-bar">
-        ${p.badge ? `<span class="badge badge-primary">${p.badge}</span>` : ''}
-        ${p.prescriptionRequired ? `<span class="badge badge-rx">Rx</span>` : ''}
+        ${cuteBadgeHtml}
+        ${p.prescriptionRequired ? `<span class="badge badge-rx">🩺 Rx Required</span>` : ''}
       </div>
       
       <button class="product-wishlist-btn ${isWishlisted ? 'active' : ''}" 
               onclick="handleWishlistClick('${p.id}', event)" 
               title="Add to Wishlist" aria-label="Add to Wishlist">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="${isWishlisted ? '#ef4444' : 'none'}" stroke="${isWishlisted ? '#ef4444' : 'currentColor'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
       </button>
 
       <div class="product-image-wrap">
-        <a href="product.html?id=${p.id}">
+        <a href="product.html?id=${p.id}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">
           <img class="product-img" src="${p.image}" alt="${p.name}" loading="lazy" />
         </a>
         <div class="product-quick-view-overlay">
           <button class="quick-view-btn" onclick="openQuickView('${p.id}', event)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             Quick View
           </button>
         </div>
@@ -500,10 +527,10 @@ function renderProductCard(p) {
 
         <div class="product-rating-row">
           <div class="rating-badge">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#065f46" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            ${p.rating}
+            <span>★</span>
+            <span>${p.rating}</span>
           </div>
-          <span class="rating-count">(${p.reviewsCount})</span>
+          <span class="rating-count">(${p.reviewsCount} reviews)</span>
         </div>
 
         <div class="product-price-row">
@@ -514,7 +541,7 @@ function renderProductCard(p) {
 
         <div class="product-footer-actions">
           <button class="product-add-cart-btn" onclick="handleAddToCart('${p.id}', 1, event)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
             Add to Cart
           </button>
         </div>

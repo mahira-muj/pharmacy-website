@@ -155,7 +155,7 @@
       const container = document.getElementById('all-categories-grid');
       const categories = getCategories();
       container.innerHTML = categories.map(c => `
-        <a href="shop.html?category=${c.slug}" class="category-card" style="padding: 2rem 1.25rem;">
+        <a href="shop.html?category=${c.slug}" class="category-card ${c.bgClass || ''}" style="padding: 2rem 1.25rem;">
           <div class="category-icon-box" style="background-color: ${c.color}; color: ${c.iconColor}; width: 68px; height: 68px; margin-bottom: 1rem;">
             ${c.icon}
           </div>

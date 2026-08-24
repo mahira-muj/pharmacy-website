@@ -293,7 +293,7 @@
           </div>
 
           <div>
-            <div class="quantity-stepper" style="border-radius: 6px;">
+            <div class="quantity-stepper" style="border-radius: var(--radius-full);">
               <button class="qty-btn" style="width: 32px; height: 32px;" onclick="updateItemQuantity('${item.id}', ${item.quantity - 1})">−</button>
               <input type="text" class="qty-input" style="width: 38px; font-size: 0.875rem;" value="${item.quantity}" readonly />
               <button class="qty-btn" style="width: 32px; height: 32px;" onclick="updateItemQuantity('${item.id}', ${item.quantity + 1})">+</button>
