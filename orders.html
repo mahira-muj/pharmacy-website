@@ -126,6 +126,9 @@
             <button class="btn btn-block btn-secondary active-dash-tab" id="tab-btn-orders" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('orders')">
               📦 My Orders & Tracking
             </button>
+            <button class="btn btn-block btn-secondary" id="tab-btn-prescriptions" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('prescriptions')">
+              📋 My Prescriptions
+            </button>
             <button class="btn btn-block btn-secondary" id="tab-btn-addresses" style="justify-content: flex-start; text-align: left;" onclick="switchDashTab('addresses')">
               📍 Saved Addresses
             </button>
@@ -153,7 +156,22 @@
             </div>
           </div>
 
-          <!-- TAB 2: Addresses -->
+          <!-- TAB 2: Prescriptions -->
+          <div id="dash-pane-prescriptions" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <div>
+                <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.25rem;">My Uploaded Prescriptions</h2>
+                <p style="font-size: 0.875rem; color: #64748b;">Manage and re-order verified medications from your doctor's prescriptions.</p>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="openPrescriptionModal()">+ Upload New Rx</button>
+            </div>
+
+            <div id="user-prescriptions-container" style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- TAB 3: Addresses -->
           <div id="dash-pane-addresses" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
               <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0;">Saved Delivery Addresses</h2>
@@ -225,21 +243,23 @@
   <script src="js/wishlist.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/checkout.js"></script>
+  <script src="js/prescription.js"></script>
   <script src="js/main.js"></script>
 
   <script>
     function initOrdersPage() {
-      const user = getCurrentUser() || { fullName: 'Guest Patient', email: 'guest@medicareplus.com' };
+      const user = getCurrentUser() || { fullName: 'Dr. Sarah Jenkins', email: 'sarah.jenkins@example.com' };
       
       document.getElementById('dash-user-name').textContent = user.fullName;
       document.getElementById('dash-user-email').textContent = user.email;
       document.getElementById('user-avatar-initials').textContent = user.fullName.split(' ').map(n => n[0]).join('').substring(0, 2);
 
       renderOrdersList();
+      renderPrescriptionsList();
     }
 
     function renderOrdersList() {
-      const orders = getOrders();
+      const orders = getAllOrders();
       const container = document.getElementById('orders-list-container');
 
       if (orders.length === 0) {
@@ -272,8 +292,8 @@
                 </div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: 1.125rem; font-weight: 800; color: #0f172a;">₹${order.grandTotal}</div>
-                <div style="font-size: 0.75rem; color: #059669; font-weight: 600;">Delivery: ${order.deliveryMethod === 'express' ? 'Express' : 'Standard'}</div>
+                <div style="font-size: 1.125rem; font-weight: 800; color: #0f172a;">₹${order.totalAmount || order.grandTotal || 0}</div>
+                <div style="font-size: 0.75rem; color: #059669; font-weight: 600;">Delivery: ${order.deliveryMethod || 'Standard'}</div>
               </div>
             </div>
 
@@ -325,8 +345,70 @@
       }).join('');
     }
 
+    function renderPrescriptionsList() {
+      const rxList = getAllPrescriptions();
+      const container = document.getElementById('user-prescriptions-container');
+      if (!container) return;
+
+      if (rxList.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <h3>No Prescriptions Uploaded</h3>
+            <p style="color: #64748b; margin-bottom: 1.5rem;">Upload your doctor's prescription for quick ordering and refills.</p>
+            <button class="btn btn-primary" onclick="openPrescriptionModal()">Upload Prescription</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = rxList.map(rx => `
+        <div class="cart-items-card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <img src="${rx.image}" alt="${rx.id}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1;" />
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <h4 style="font-size: 1.1rem; font-weight: 800; color: #0066cc; margin: 0;">Prescription #${rx.id}</h4>
+                  <span class="badge badge-success">✓ ${rx.status || 'Verified'}</span>
+                </div>
+                <div style="font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem;">
+                  Patient: <strong>${rx.patientName}</strong> • ${rx.doctorName || 'Licensed Practitioner'}
+                </div>
+                <div style="font-size: 0.75rem; color: #059669; font-weight: 600; margin-top: 0.2rem;">
+                  Valid Until: ${rx.validUntil || '2026-11-30'}
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-sm btn-primary" onclick="openVerificationModal(getPrescriptionById('${rx.id}'))">
+                🛒 Order Medicines
+              </button>
+              <button class="btn btn-sm btn-outline" style="color: #ef4444; border-color: #fecdd3;" onclick="if(confirm('Delete this prescription?')) { deletePrescription('${rx.id}'); renderPrescriptionsList(); showToast('Prescription removed', 'info'); }">
+                🗑️
+              </button>
+            </div>
+          </div>
+
+          ${rx.extractedMedicines && rx.extractedMedicines.length > 0 ? `
+            <div style="background: #f8fafc; border-radius: 8px; padding: 0.75rem 1rem; border: 1px solid #e2e8f0;">
+              <div style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 0.5rem;">Prescribed Medicines:</div>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                ${rx.extractedMedicines.map(m => `
+                  <div style="display: flex; justify-content: space-between; font-size: 0.8125rem;">
+                    <span style="font-weight: 600; color: #0f172a;">${m.name}</span>
+                    <span style="color: #0066cc;">${m.dosage}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
     function reorderItems(orderId) {
-      const orders = getOrders();
+      const orders = getAllOrders();
       const order = orders.find(o => o.orderId === orderId);
       if (order) {
         order.items.forEach(item => {
@@ -341,11 +423,16 @@
 
     function switchDashTab(tabName) {
       document.getElementById('dash-pane-orders').style.display = tabName === 'orders' ? 'block' : 'none';
+      document.getElementById('dash-pane-prescriptions').style.display = tabName === 'prescriptions' ? 'block' : 'none';
       document.getElementById('dash-pane-addresses').style.display = tabName === 'addresses' ? 'block' : 'none';
       document.getElementById('dash-pane-profile').style.display = tabName === 'profile' ? 'block' : 'none';
 
       document.querySelectorAll('.active-dash-tab').forEach(b => b.classList.remove('active-dash-tab'));
       document.getElementById(`tab-btn-${tabName}`).classList.add('active-dash-tab');
+
+      if (tabName === 'prescriptions') {
+        renderPrescriptionsList();
+      }
     }
 
     function handleSignOut() {
